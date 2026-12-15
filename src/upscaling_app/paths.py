@@ -17,6 +17,12 @@ EXPERIMENTS_DATABASE = DATABASE_DIR / "experiments.xlsx"
 OIL_PROPERTIES_DATABASE = DATABASE_DIR / "oil_properties.xlsx"
 
 
+# Application database: everything the GUI reads, in one SQLite file
+# (built with `upscaling database bundle`).
+APP_DIR = DATA_DIR / "app"
+APP_DATABASE_PATH = APP_DIR / "upscaling_app.sqlite"
+
+
 # External data
 OIL_EXTERNAL_PROPERTIES = RAW_DIR / "oil_external_properties.xlsx"
 
@@ -48,6 +54,8 @@ DISTRIBUTION_METHOD_COMPARISON_PATH = (
 )
 
 DISTRIBUTION_ANALYSIS_FIGURES_DIR = DISTRIBUTION_ANALYSIS_DIR / "figures"
+
+DISTRIBUTION_F95_ANALYSIS_DIR = DISTRIBUTION_ANALYSIS_DIR / "f95"
 
 DISTRIBUTION_PARAMETER_ANALYSIS_DIR = DISTRIBUTION_ANALYSIS_DIR / "parameters"
 
@@ -120,6 +128,12 @@ SSDI_VALIDATION_RESULTS_PATH = SSDI_VALIDATION_DIR / "results.xlsx"
 SSDI_VALIDATION_FIGURES_DIR = SSDI_VALIDATION_DIR / "figures"
 
 
+# SSDI model selection (global vs oil-wise, per oil)
+SSDI_SELECTION_DIR = SSDI_RESULTS_DIR / "selection"
+
+SSDI_SELECTION_RESULTS_PATH = SSDI_SELECTION_DIR / "results.xlsx"
+
+
 # SSDI model comparison
 SSDI_COMPARISON_DIR = SSDI_RESULTS_DIR / "comparison"
 
@@ -134,6 +148,9 @@ SSMD_RESULTS_DIR = RESULTS_DIR / "ssmd"
 SSMD_PREDICTIONS_PATH = SSMD_RESULTS_DIR / "predictions.xlsx"
 
 SSMD_CALIBRATIONS_PATH = SSMD_RESULTS_DIR / "calibrations.xlsx"
+
+SSMD_SELECTION_DIR = SSMD_RESULTS_DIR / "selection"
+SSMD_SELECTION_RESULTS_PATH = SSMD_SELECTION_DIR / "results.xlsx"
 
 
 # SSMD performance

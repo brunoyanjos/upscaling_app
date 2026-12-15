@@ -1,0 +1,1 @@
+"""SSMD batch prediction page."""

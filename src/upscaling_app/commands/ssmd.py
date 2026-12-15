@@ -100,6 +100,12 @@ def _run_ssmd_validation(
     )
 
 
+def _run_ssmd_selection(args: argparse.Namespace) -> None:
+    from upscaling_app.analysis.ssmd.selection.pipeline import run_ssmd_selection_workflow
+
+    run_ssmd_selection_workflow()
+
+
 def register_ssmd_commands(
     subparsers: argparse._SubParsersAction,
 ) -> None:
@@ -207,3 +213,8 @@ def register_ssmd_analysis_commands(
     validation_parser.set_defaults(
         handler=_run_ssmd_validation,
     )
+
+    selection_parser = commands.add_parser(
+        "selection", help="Select global or oil-wise SSMD using laboratory holdouts.",
+    )
+    selection_parser.set_defaults(handler=_run_ssmd_selection)

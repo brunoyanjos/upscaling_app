@@ -120,6 +120,16 @@ def _run_ssdi_comparison(
     run_ssdi_model_comparison_workflow()
 
 
+def _run_ssdi_model_selection(
+    args: argparse.Namespace,
+) -> None:
+    from upscaling_app.analysis.ssdi.selection.pipeline import (
+        run_model_selection_workflow,
+    )
+
+    run_model_selection_workflow()
+
+
 def _run_ssdi_loo_all(
     args: argparse.Namespace,
 ) -> None:
@@ -291,6 +301,15 @@ def register_ssdi_analysis_commands(
 
     comparison_parser.set_defaults(
         handler=_run_ssdi_comparison,
+    )
+
+    selection_parser = commands.add_parser(
+        "selection",
+        help="Choose global or oil-wise calibration per oil (holdout validation).",
+    )
+
+    selection_parser.set_defaults(
+        handler=_run_ssdi_model_selection,
     )
 
     validation_parser = commands.add_parser(
