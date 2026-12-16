@@ -10,6 +10,7 @@ loads the data and starts Qt. Data comes from the application database
 imports keep working.
 """
 
+import ctypes
 import os
 import sys
 
@@ -17,8 +18,10 @@ import sys
 # Must be configured before importing JAX or modules that use JAX.
 os.environ["JAX_PLATFORMS"] = "cpu"
 
+from PySide6.QtGui import QIcon  # noqa: E402
 from PySide6.QtWidgets import QApplication, QMessageBox  # noqa: E402
 
+from upscaling_app import paths  # noqa: E402
 from upscaling_app.app_data import (  # noqa: E402
     AppDataError,
     load_app_data,
@@ -32,7 +35,14 @@ __all__ = ["MODEL_DESCRIPTIONS", "PredictionWorker", "SSDIWindow", "main"]
 
 
 def main() -> None:
+    if sys.platform == "win32":
+        ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID(
+            "UpscalingApp.Desktop.0.1"
+        )
+
     app = QApplication(sys.argv)
+    if paths.APP_ICON_PATH.is_file():
+        app.setWindowIcon(QIcon(str(paths.APP_ICON_PATH)))
     app.setStyle("Fusion")
 
     try:

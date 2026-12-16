@@ -1,6 +1,21 @@
+import sys
 from pathlib import Path
 
-ROOT_DIR = Path(__file__).resolve().parents[2]
+
+def _runtime_root() -> Path:
+    """Return the project root or the frozen application's resource root."""
+    bundle_root = getattr(sys, "_MEIPASS", None)
+    if getattr(sys, "frozen", False) and bundle_root:
+        return Path(bundle_root).resolve()
+    if getattr(sys, "frozen", False):
+        return Path(sys.executable).resolve().parent
+    return Path(__file__).resolve().parents[2]
+
+
+ROOT_DIR = _runtime_root()
+
+ASSETS_DIR = ROOT_DIR / "assets"
+APP_ICON_PATH = ASSETS_DIR / "app_icon.png"
 
 
 # Data

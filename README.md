@@ -150,6 +150,11 @@ The prototype currently presents oil selection or manual oil properties, optiona
 
 The GUI currently configures JAX for **CPU execution** before the scientific imports, avoiding GPU preallocation for single-case inference. This setting applies to the GUI process only, not to the `upscaling` CLI or other modelling jobs.
 
+For a distributable Windows `onedir` executable, see
+[Windows executable packaging](docs/WINDOWS_PACKAGING.md). The build includes
+the consolidated read-only application database and does not require Python on
+the target computer.
+
 **Status:** functional prototype reported by the developer, **not** a released or independently validated field-scale model. Robustness testing of the asynchronous `QThread` workflow, calibration-laboratory regression checks, multidimensional applicability diagnostics, and exporting reproducible scenario/results are still pending. See `docs/milestones/MILESTONE_06_SSDI_FIELD_SCALE_UPSCALING.md` and `docs/checkpoints/CHECKPOINT_2026-10-19_SSDI_GUI_MVP.md`.
 
 ## Development status

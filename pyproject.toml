@@ -13,12 +13,22 @@ dependencies = [
     "numpy",
     "openpyxl",
     "pandas",
+    "PySide6",
     "scikit-learn",
     "scipy",
 ]
 
+[project.optional-dependencies]
+build = [
+    "Pillow",
+    "PyInstaller>=6.3",
+]
+
 [project.scripts]
 upscaling = "upscaling_app.cli:main"
+
+[project.gui-scripts]
+upscaling-gui = "upscaling_app.gui.ssdi_window:main"
 
 [tool.setuptools]
 package-dir = {"" = "src"}
